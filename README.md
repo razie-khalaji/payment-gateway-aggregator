@@ -222,6 +222,7 @@ php artisan test
 
 - PHP 8.2+
 - Laravel 12
+- PostgreSQL
 - Redis (for Circuit Breaker cache)
 - Spatie Laravel Data
 - PHPUnit
@@ -257,12 +258,12 @@ Update `.env`:
 APP_ENV=local
 APP_DEBUG=true
 
-DB_CONNECTION=mysql
+DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
-DB_PORT=3306
+DB_PORT=5432
 DB_DATABASE=payment_aggregator
-DB_USERNAME=root
-DB_PASSWORD=
+DB_USERNAME=postgres
+DB_PASSWORD=postgres
 
 CACHE_DRIVER=redis
 QUEUE_CONNECTION=sync
@@ -287,6 +288,18 @@ http://127.0.0.1:8000
 ```
 
 ---
+
+## 🐳 Running with Docker
+
+This project includes Docker support for running Laravel, PostgreSQL, and Redis in containers.
+
+### Start
+
+```bash
+docker compose up -d --build
+docker compose exec app php artisan key:generate
+docker compose exec app php artisan migrate
+```
 
 ## 📝 Design Decisions
 

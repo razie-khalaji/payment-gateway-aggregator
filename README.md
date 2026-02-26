@@ -1,6 +1,6 @@
 # Payment Gateway Aggregator
 
-A Laravel 12 based Payment Gateway Aggregator that manages multiple payment providers with smart routing, failover, circuit breaker, idempotency, refund handling, and reporting.
+A Laravel 12-based Payment Gateway Aggregator that manages multiple payment providers with smart routing, failover, circuit breaker, idempotency, refund handling, and reporting.
 
 This project simulates multiple payment gateways and demonstrates how to build a robust, extensible, and production-ready payment orchestration layer.
 
@@ -24,9 +24,22 @@ Controller → Service → Repository → Model
 
 ---
 
+## 🔌 Adding a New Gateway
+
+The system is designed to allow easy extension.
+
+To add a new gateway:
+
+1. Create a new class in `App\Gateways` implementing `PaymentGatewayInterface`
+2. Optionally extend `BaseGateway`
+3. Add its configuration in `config/gateways.php`
+4. Register the class in the `drivers` array
+
+No changes to `PaymentRouter` or core services are required.
+
 ## 💳 Smart Routing
 
-- Gateway selected automatically based on transaction amount
+- Gateway is selected automatically based on transaction amount
 - Gateways sorted by smallest supported limit first
 - If primary fails → fallback to next available gateway
 - Disabled gateways are skipped
@@ -284,8 +297,3 @@ http://127.0.0.1:8000
 - DB row-level locking to prevent race conditions
 - Enum-based transaction states for type safety
 
----
-
-## 📄 License
-
-MIT

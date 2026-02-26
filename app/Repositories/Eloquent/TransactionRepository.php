@@ -4,7 +4,6 @@ namespace App\Repositories\Eloquent;
 
 use App\Data\CreateTransactionData;
 use App\Data\UpdateTransactionData;
-use App\Enums\TransactionStatus;
 use App\Models\Transaction;
 use App\Repositories\Contracts\TransactionRepositoryInterface;
 
@@ -42,9 +41,8 @@ class TransactionRepository implements TransactionRepositoryInterface
 
     public function update(Transaction $transaction, UpdateTransactionData $data): Transaction
     {
-        $transaction->update(
-            array_filter($data->toArray(), fn($v) => !is_null($v))
-        );
-        return $transaction;
+        $payload = array_filter($data->toArray(), fn ($v) => !is_null($v));
+        $transaction->update($payload);
+        return $transaction->refresh();
     }
 }
